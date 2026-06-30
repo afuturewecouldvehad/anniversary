@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Year</title>
+  <style>
+    :root {
+      --cream: #fff8f1;
+      --blush: #ffd9df;
+      --rose: #cc6f7d;
+      --deep: #3e2a2f;
+      --soft: #7f5b63;
+      --gold: #e8b86d;
+      --sky: #bcdff6;
+      --white: rgba(255, 255, 255, 0.72);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--deep);
+      background:
+        radial-gradient(circle at top left, rgba(255, 217, 223, 0.95), transparent 30%),
+        radial-gradient(circle at top right, rgba(188, 223, 246, 0.8), transparent 34%),
+        linear-gradient(180deg, #fffdfb 0%, #fff8f1 26%, #ffecef 58%, #f8dde4 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .grain {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      opacity: 0.18;
+      z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+    }
+
+    .floaters {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .floater {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: rgba(204, 111, 125, 0.22);
+      transform: rotate(45deg);
+      animation: rise linear infinite;
+      border-radius: 2px;
+    }
+
+    .floater::before,
+    .floater::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .floater::before { left: -5px; top: 0; }
+    .floater::after { left: 0; top: -5px; }
+
+    @keyframes rise {
+      0% { transform: translateY(105vh) rotate(45deg); opacity: 0; }
+      12% { opacity: 1; }
+      88% { opacity: 1; }
+      100% { transform: translateY(-20vh) rotate(45deg); opacity: 0; }
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 70px 22px;
+    }
+
+    .card {
+      width: min(760px, 100%);
+      background: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 24px 80px rgba(91, 45, 55, 0.13);
+      backdrop-filter: blur(18px);
+      border-radius: 34px;
+      padding: clamp(28px, 6vw, 62px);
+      text-align: center;
+    }
+
+    .final-card {
+      width: min(980px, 100%);
+      padding: clamp(30px, 6vw, 76px);
+    }
+
+    .tiny {
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+      color: var(--rose);
+      margin-bottom: 20px;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 9vw, 5.6rem);
+      line-height: 0.95;
+      font-weight: 400;
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      font-size: clamp(2rem, 6vw, 3.8rem);
+      line-height: 1.05;
+      font-weight: 400;
+    }
+
+    p {
+      font-size: clamp(1.08rem, 2.5vw, 1.35rem);
+      line-height: 1.85;
+      margin: 0 auto;
+      max-width: 620px;
+      color: var(--soft);
+    }
+
+    .poem {
+      margin-top: 34px;
+      font-size: clamp(1.16rem, 3vw, 1.7rem);
+      line-height: 1.85;
+      color: var(--deep);
+    }
+
+    .scroll-hint {
+      margin-top: 36px;
+      font-family: Arial, sans-serif;
+      font-size: 0.82rem;
+      color: var(--rose);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .soft-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 34px;
+      text-align: left;
+    }
+
+    .soft-line {
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      color: var(--soft);
+      font-size: clamp(1rem, 2.3vw, 1.22rem);
+      line-height: 1.55;
+      transform: translateY(20px);
+      opacity: 0;
+      transition: 900ms ease;
+    }
+
+    .soft-line.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 34px;
+    }
+
+    .memory {
+      min-height: 138px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      padding: 22px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .memory span {
+      display: block;
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .memory strong {
+      font-size: 1.17rem;
+      line-height: 1.45;
+      color: var(--deep);
+      font-weight: 400;
+    }
+
+    .button {
+      margin-top: 38px;
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 16px 26px;
+      background: var(--deep);
+      color: #fff8f1;
+      font-family: Arial, sans-serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(62, 42, 47, 0.18);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 38px rgba(62, 42, 47, 0.22);
+    }
+
+    .hidden-message {
+      margin-top: 34px;
+      width: 100%;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 1200ms ease, opacity 1200ms ease;
+    }
+
+    .hidden-message.open {
+      max-height: 2400px;
+      opacity: 1;
+    }
+
+    .letter {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.66);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      border-radius: 34px;
+      padding: clamp(30px, 6vw, 58px);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.2);
+      width: 100%;
+    }
+
+    .letter p {
+      max-width: none;
+      margin-bottom: 24px;
+      color: var(--deep);
+      font-size: clamp(1.08rem, 2.4vw, 1.38rem);
+      line-height: 1.9;
+    }
+
+    .signature {
+      margin-top: 26px;
+      font-size: 1.4rem;
+      color: var(--rose);
+      text-align: right;
+    }
+
+    .sunset {
+      width: min(420px, 80vw);
+      aspect-ratio: 1 / 1;
+      margin: 0 auto 34px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 62%, rgba(232, 184, 109, 0.95) 0 18%, transparent 19%),
+        linear-gradient(180deg, #bcdff6 0 38%, #ffd9df 39% 58%, #e8b86d 59% 60%, #fff8f1 61% 100%);
+      box-shadow: 0 24px 80px rgba(232, 184, 109, 0.2);
+      position: relative;
+      overflow: hidden;
+      opacity: 0.92;
+    }
+
+    .sunset::after {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 62%;
+      height: 1px;
+      background: rgba(62, 42, 47, 0.18);
+      box-shadow: 0 14px 0 rgba(62, 42, 47, 0.08), 0 28px 0 rgba(62, 42, 47, 0.05);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: 1000ms ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      padding: 28px 20px 42px;
+      text-align: center;
+      color: rgba(62, 42, 47, 0.55);
+      font-family: Arial, sans-serif;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 640px) {
+      section { padding: 48px 16px; }
+      .card { border-radius: 26px; }
+      .final-card { padding: 28px 16px; }
+      .letter { padding: 26px 20px; border-radius: 26px; }
+      .hidden-message.open { max-height: 3200px; }
+      .memory-grid { grid-template-columns: 1fr; }
+      .memory { min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="floaters" aria-hidden="true" id="floaters"></div>
+
+  <main>
+    <section>
+      <div class="card fade-in">
+        <div class="tiny"></div>
+        <h1>365 days</h1>
+        <div class="poem">
+          365 days ago, the world stayed the same,<br />
+          but mine found magic the moment you came.<br />
+          Since then, every sunset, every sky so blue,<br />
+          has looked a little softer because of you.
+        </div>
+        <div class="scroll-hint"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card fade-in">
+        <h2></h2>
+        <p>A Way my life became brighter.</p>
+        <div class="soft-list">
+          <div class="soft-line">The moments we would play phone games and you introduced me and taught me a new game, and I played VR for the first time with someone.</div>
+          <div class="soft-line">My life became something I wanted to share with you.</div>
+          <div class="soft-line">The opportunity to be beautiful Nila's father.</div>
+          <div class="soft-line">I Became excited waiting for our next call</div>
+          <div class="soft-line">The future stopped feeling so far away when I imagined you in it.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card fade-in">
+        <div class="sunset" aria-hidden="true"></div>
+        <h2>A year that still matters</h2>
+        <p>
+          Even if life did not leave us where I Wanted us to be today, I cannot pretend this year was small.
+          It was Long. It was beautiful. It was Real. And it changed me in such ways I will always remember.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="card fade-in">
+        <h2>pieces of us</h2>
+        <p>Some memories do not need to be loud to last forever.</p>
+        <div class="memory-grid">
+          <div class="memory">
+            <span>favorite feeling</span>
+            <strong>i was loved at some point in my life.</strong>
+          </div>
+          <div class="memory">
+            <span>softest memory</span>
+            <strong>i felt alive hearing your cute giggle and laugh.</strong>
+          </div>
+          <div class="memory">
+            <span>hard truth</span>
+            <strong>I lost part of my life. And the funniest person that made me laugh at heart.</strong>
+          </div>
+          <div class="memory">
+            <span>honest truth</span>
+            <strong>i am grateful for the time we had. I'm grateful to have had the opportunity to call such a beautiful, funny, fun, intelligent, mesmerizing, interesting, person my girlfriend. and my bestfriend, and its a badge i loved to flex infront of everyone and anyone. like Yeah! thats my girlfriend.</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card final-card fade-in">
+        <div class="tiny"></div>
+        <h2>A personal letter</h2>
+        <p></p>
+        <button class="button" id="openLetter">open the message</button>
+
+        <div class="hidden-message" id="letterBox">
+          <div class="letter">
+            <p>
+              I know things are different now, and I know this day is not what I once imagined it would be.
+              But i am still writing this letter because I want to remember that, for a while, we were together. And for a while, i wanted to say this.
+            </p>
+            <p>
+              For 365 days, you made my world softer, brighter, better, livelier. You were in my mornings, the songs that once meant nothing, my smiles, my plans.
+            </p>
+            <p>
+              Even though you left, I do not want to turn our memories into something bitter. I want to remember that, for a while, I got to show my love to someone who made sunsets look different and ordinary days feel important.
+            </p>
+            <p>
+              So today, on the anniversary that would have been ours, I just want to say thank you. Thank you for the Smiles, And Magic Love, And Beautiful Daughter you brought into my life. Thank you for the version of me that was finally able to show the love he had.
+            </p>
+            <p>
+              I will always wish you peace. And a part of me will always be grateful that, for one beautiful year, my world quietly became yours. Be confident And be Strong Victoria, you'll always be the most beautiful and prettiest person i know. -ps Pablo misses you and loves you.
+            </p>
+            <div class="signature">—zizo</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    For my first love, my first girlfriend, my first bestfriend, my first wife, the most special person in my life, the most beautiful person i have laid eyes on, the most important person i ever cared for, the mother of my children- Victoria Moser.
+  </footer>
+
+  <script>
+    const floaters = document.getElementById('floaters');
+    for (let i = 0; i < 28; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'floater';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 9 + Math.random() * 13 + 's';
+      heart.style.animationDelay = Math.random() * -18 + 's';
+      heart.style.opacity = 0.25 + Math.random() * 0.4;
+      heart.style.transform = `scale(${0.55 + Math.random() * 1.25}) rotate(45deg)`;
+      floaters.appendChild(heart);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.fade-in, .soft-line').forEach((el) => observer.observe(el));
+
+    const button = document.getElementById('openLetter');
+    const letterBox = document.getElementById('letterBox');
+
+    button.addEventListener('click', () => {
+      letterBox.classList.toggle('open');
+      button.textContent = letterBox.classList.contains('open') ? 'message opened' : 'open the message';
+    });
+  </script>
+</body>
+</html>
